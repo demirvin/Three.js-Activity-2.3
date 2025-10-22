@@ -1,12 +1,9 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
-import * as dat from 'lil-gui'
 
 /**
  * Base
  */
-// Debug
-const gui = new dat.GUI()
 
 // Canvas
 const canvas = document.querySelector('canvas.webgl')
@@ -20,25 +17,25 @@ const scene = new THREE.Scene()
 const textureLoader = new THREE.TextureLoader()
 
 // Door textures
-const doorColor = textureLoader.load('/textures/door/color.jpg')
-const doorAlpha = textureLoader.load('/textures/door/alpha.jpg')
-const doorAO = textureLoader.load('/textures/door/ambientOcclusion.jpg')
-const doorHeight = textureLoader.load('/textures/door/height.jpg')
-const doorNormal = textureLoader.load('/textures/door/normal.jpg')
-const doorMetalness = textureLoader.load('/textures/door/metalness.jpg')
-const doorRoughness = textureLoader.load('/textures/door/roughness.jpg')
+const doorColor = textureLoader.load('./textures/door/color.jpg')
+const doorAlpha = textureLoader.load('./textures/door/alpha.jpg')
+const doorAO = textureLoader.load('./textures/door/ambientOcclusion.jpg')
+const doorHeight = textureLoader.load('./textures/door/height.jpg')
+const doorNormal = textureLoader.load('./textures/door/normal.jpg')
+const doorMetalness = textureLoader.load('./textures/door/metalness.jpg')
+const doorRoughness = textureLoader.load('./textures/door/roughness.jpg')
 
 // Bricks textures
-const bricksColor = textureLoader.load('/textures/bricks/color.jpg')
-const bricksAO = textureLoader.load('/textures/bricks/ambientOcclusion.jpg')
-const bricksNormal = textureLoader.load('/textures/bricks/normal.jpg')
-const bricksRoughness = textureLoader.load('/textures/bricks/roughness.jpg')
+const bricksColor = textureLoader.load('./textures/bricks/color.jpg')
+const bricksAO = textureLoader.load('./textures/bricks/ambientOcclusion.jpg')
+const bricksNormal = textureLoader.load('./textures/bricks/normal.jpg')
+const bricksRoughness = textureLoader.load('./textures/bricks/roughness.jpg')
 
 // Grass textures
-const grassColor = textureLoader.load('/textures/grass/color.jpg')
-const grassAO = textureLoader.load('/textures/grass/ambientOcclusion.jpg')
-const grassNormal = textureLoader.load('/textures/grass/normal.jpg')
-const grassRoughness = textureLoader.load('/textures/grass/roughness.jpg')
+const grassColor = textureLoader.load('./textures/grass/color.jpg')
+const grassAO = textureLoader.load('./textures/grass/ambientOcclusion.jpg')
+const grassNormal = textureLoader.load('./textures/grass/normal.jpg')
+const grassRoughness = textureLoader.load('./textures/grass/roughness.jpg')
 
 /**
  * House Construction
@@ -196,9 +193,9 @@ doorLight.shadow.camera.far = 7
 house.add(doorLight)
 
 // Ghost lights
-const ghost1 = new THREE.PointLight('#ff00ff', 2, 3)
-const ghost2 = new THREE.PointLight('#00ffff', 2, 3)
-const ghost3 = new THREE.PointLight('#ffff00', 2, 3)
+const ghost1 = new THREE.PointLight('#ff4444', 2, 3)
+const ghost2 = new THREE.PointLight('#44ff44', 2, 3)
+const ghost3 = new THREE.PointLight('#4444ff', 2, 3)
 
 ghost1.castShadow = true
 ghost1.shadow.mapSize.set(256, 256)
@@ -242,17 +239,10 @@ scene.add(lightningFlash)
 scene.add(lightningFlash.target)
 
 // Store original fog settings
-const originalFogColor = '#262837'
+const originalFogColor = 0x262837
 const originalFogNear = 1
 const originalFogFar = 15
 
-// Lightning GUI Controls
-const lightningFolder = gui.addFolder('Lightning Effects')
-lightningFolder.add(lightning, 'maxCooldown', 1, 10).name('Strike Interval (sec)')
-lightningFolder.add(lightningFlash, 'intensity', 0, 5).name('Lightning Intensity')
-lightningFolder.add(lightning, 'maxDuration', 0.05, 0.3).name('Flash Duration')
-lightningFolder.add(lightningFlash, 'visible').name('Show Lightning Light')
-lightningFolder.open()
 
 /**
  * Sizes
